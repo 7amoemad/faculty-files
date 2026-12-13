@@ -16,12 +16,14 @@ window.SITE_CONFIG = {
   /* اسم الفولدر اللي فيه الملفات (متغيّرهاش) */
   filesRoot: "files",
 
-  /* أسماء المواد بالعربي. المفتاح = اسم الفولدر جوه files
-     لو مادة مش موجودة هنا، هيظهر اسمها زي اسم الفولدر. */
-  courseNames: {
-    "data-science":          { ar: "مقدمة في علم البيانات", en: "Introduction to Data Sciences", code: "DS" },
-    "programming-1":         { ar: "برمجة 1",                en: "Programming 1",               code: "CS" },
-    "discrete-math":         { ar: "رياضيات متقطعة",         en: "Discrete Mathematics",        code: "MA" },
-    "computer-organization": { ar: "تنظيم الحاسب",          en: "Computer Organization",       code: "CS" }
-  }
+  /* المواد اللي تظهر في الموقع. الترتيب هنا هو ترتيب ظهورها.
+     key = اسم الفولدر اللي هتحط فيه ملفات المادة جوه files
+     عايز تضيف مادة؟ ضيف سطر زي اللي تحت واعمل فولدر بنفس الـ key. */
+  courses: [
+    { key: "computer-systems",       ar: "نظم الحاسب",            en: "Computer Systems",            code: "CS" },
+    { key: "linear-algebra",         ar: "الجبر الخطي",           en: "Linear Algebra",              code: "MA" },
+    { key: "critical-thinking",      ar: "التفكير الناقد",        en: "Critical Thinking",           code: "" },
+    { key: "data-science",           ar: "مقدمة في علم البيانات", en: "Introduction to Data Science", code: "DS" },
+    { key: "probability-statistics", ar: "الاحتمالات والإحصاء",   en: "Probability and Statistics",   code: "ST" }
+  ]
 };
