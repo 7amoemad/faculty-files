@@ -69,15 +69,15 @@
       <li>ادخل فولدر <code>files</code> واضغط <b>Add file</b> ← <b>Create new file</b>.</li>
       <li>في خانة الاسم اكتب المسار كامل، مثلاً: <code>networks/lectures/.keep</code> وبعدها <b>Commit new file</b>. كده اتعمل فولدرين: المادة و<code>lectures</code>.</li>
       <li>بعد كده ارفع الـ PDF جواه بالخطوات اللي فوق. (ملف <code>.keep</code> مش بيظهر في الموقع، سايبه عشان الفولدر يفضل موجود.)</li>
-      <li>لو عايز اسم المادة يظهر بالعربي، افتح <code>data/config.js</code> من الريبو، اضغط علامة القلم، وضيف سطر جوه <code>courseNames</code>:
-        <pre>"networks": { ar: "شبكات الحاسب", en: "Computer Networks", code: "CS" },</pre>
-        وبعدين <b>Commit changes</b>.</li>
+      <li>عايز تضيف مادة جديدة للموقع؟ افتح <code>data/config.js</code>، اضغط علامة القلم، وضيف سطر جوه <code>courses</code>:
+        <pre>{ key: "networks", ar: "شبكات الحاسب", en: "Computer Networks", code: "CS" },</pre>
+        وبعدين <b>Commit changes</b>. الـ <code>key</code> هو اسم الفولدر اللي هتحط فيه ملفات المادة.</li>
     </ol>
 
     <h2>قواعد تخلّي كل حاجة مظبوطة</h2>
     <ul>
       <li>المسار لازم يكون 3 حاجات: <code>files</code> / <b>مادة</b> / <b>نوع</b> / <b>الملف</b>. لو الملف على طول جوه <code>files</code> مش هيظهر.</li>
-      <li>اسم فولدر المادة هو اللي بيظهر كاسم المادة، إلا لو كتبته بالعربي في <code>config.js</code>.</li>
+      <li>كل مادة في القائمة ليها فولدر بنفس الـ <code>key</code>. لو المادة لسه من غير ملفات، بتظهر فاضية لحد ما تحط أول ملف.</li>
       <li>أنواع معروفة: <code>lectures</code>، <code>sections</code>، <code>exams</code>. أي فولدر تاني هيظهر باسمه (مثلاً <code>books</code>).</li>
       <li>أسماء الملفات تفضل إنجليزي زي ما هي، والموقع بيعرضها زي ما هي بالظبط.</li>
       <li>أي نوع ملف بيتقبل: PDF، PowerPoint، Word، صور، فيديو، ZIP.</li>
@@ -106,7 +106,7 @@
     <ul>
       <li><code>facultyAr</code> و <code>facultyEn</code>: اسم الكلية اللي فوق.</li>
       <li><code>repo</code>: اسم الريبو، بالشكل <code>"اسم-حسابك/اسم-الريبو"</code>.</li>
-      <li><code>courseNames</code>: أسماء المواد بالعربي.</li>
+      <li><code>courses</code>: قائمة المواد، بأسمائها وترتيب ظهورها.</li>
     </ul>
   </article>
 </main>
