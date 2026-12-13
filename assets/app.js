@@ -26,6 +26,10 @@
     mp4: "vid", mov: "vid", mkv: "vid", avi: "vid"
   };
 
+  var COURSE_DECL = Array.isArray(CFG.courses) ? CFG.courses : [];
+  var COURSE_META = {};
+  COURSE_DECL.forEach(function (d) { if (d && d.key) COURSE_META[d.key] = d; });
+
   var coll = new Intl.Collator("ar", { numeric: true, sensitivity: "base" });
   var dateFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", { day: "numeric", month: "long", year: "numeric" });
   var state = { model: null, q: "", error: null };
@@ -60,7 +64,7 @@
     return dateFmt.format(t);
   }
   function pluralFiles(n) {
-    return n === 1 ? "ملف واحد" : n === 2 ? "ملفين" : (n >= 3 && n <= 10) ? n + " ملفات" : n + " ملف";
+    return n === 0 ? "لسه فاضي" : n === 1 ? "ملف واحد" : n === 2 ? "ملفين" : (n >= 3 && n <= 10) ? n + " ملفات" : n + " ملف";
   }
   function pluralCats(n) {
     return n === 1 ? "قسم واحد" : n === 2 ? "قسمين" : (n >= 3 && n <= 10) ? n + " أقسام" : n + " قسم";
@@ -74,7 +78,7 @@
     return { key: "x:" + n, ar: pretty(raw) || "ملفات" };
   }
   function courseMeta(folder) {
-    var m = (CFG.courseNames || {})[folder];
+    var m = COURSE_META[folder] || (CFG.courseNames || {})[folder];
     if (typeof m === "string") return { ar: m, en: "", code: "" };
     m = m || {};
     return { ar: m.ar || pretty(folder), en: m.en || "", code: m.code || "" };
@@ -125,7 +129,23 @@
       c.total = c.files.length;
     });
 
-    courses.sort(function (a, b) { return coll.compare(a.meta.ar, b.meta.ar); });
+    COURSE_DECL.forEach(function (d) {
+      if (!d || !d.key) return;
+      if (!map[d.key]) {
+        var nc = map[d.key] = { key: d.key, meta: courseMeta(d.key), files: [], counts: {}, cats: [], total: 0 };
+        courses.push(nc);
+      }
+    });
+
+    var order = {};
+    COURSE_DECL.forEach(function (d, i) { if (d && d.key) order[d.key] = i; });
+    courses.sort(function (a, b) {
+      var ia = order[a.key], ib = order[b.key];
+      if (ia != null && ib != null) return ia - ib;
+      if (ia != null) return -1;
+      if (ib != null) return 1;
+      return coll.compare(a.meta.ar, b.meta.ar);
+    });
     return courses;
   }
 
@@ -245,6 +265,14 @@
       '<div class="catnav">' + c.cats.map(function (k, i) {
         return '<a href="#cat-' + i + '">' + esc(k.ar) + '<i>' + k.n + '</i></a>';
       }).join("") + '</div>';
+
+    if (!c.total) {
+      html += '<div class="empty"><h3>المادة دي لسه فيها ملفات</h3>' +
+        '<p>أول ما تحط ملف في الفولدر بتاعها هيظهر هنا لوحده.</p>' +
+        '<p style="margin-top:10px;font-family:var(--mono);direction:ltr;font-size:12.5px;color:var(--ink-2)">files/' +
+        esc(c.key) + '/lectures &nbsp;·&nbsp; sections &nbsp;·&nbsp; exams</p></div>';
+      return html;
+    }
 
     c.cats.forEach(function (cat, i) {
       var files = c.files.filter(function (f) { return f.cat === cat.key; });
