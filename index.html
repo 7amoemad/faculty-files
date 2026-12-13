@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملفات المواد — كلية الحاسبات</title>
+<meta name="description" content="ملفات ومحاضرات وسكاشن وامتحانات مواد كلية الحاسبات في مكان واحد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d4f66'/%3E%3Cpath d='M8 11h16v2H8zm0 4h16v2H8zm0 4h11v2H8z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
+          <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14v16h4.5A1.5 1.5 0 0 0 20 18.5z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong id="brandAr">كلية الحاسبات</strong>
+        <span id="brandEn" dir="ltr">Faculty of Computers</span>
+      </span>
+    </a>
+
+    <div class="search">
+      <svg class="search-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>
+      </svg>
+      <input id="q" type="search" placeholder="دوّر على ملف أو مادة…" autocomplete="off" aria-label="بحث في الملفات والمواد">
+      <kbd>/</kbd>
+    </div>
+
+    <a class="help-link" href="help.html">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.4"/><path d="M12 16.6h.01"/>
+      </svg>
+      <span>إزاي أضيف ملف؟</span>
+    </a>
+  </div>
+</header>
+
+<div id="notice" class="notice" hidden>
+  <div class="wrap notice-in">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <p>دي نسخة تجريبية بالملفات اللي جواها. الملفات دي أمثلة بس، امسحها وحط ملفاتك الحقيقية. لما تحدد اسم الريبو في <code dir="ltr">data/config.js</code> الموقع هيقرأ ملفاتك لوحده.</p>
+  </div>
+</div>
+
+<main id="app" class="wrap" aria-live="polite"></main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p id="footNote">ملفات المواد — كلية الحاسبات</p>
+    <p class="foot-small" id="stamp"></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/config.js"></script>
+<script src="data/files.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
