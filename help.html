@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزاي تضيف ملف — ملفات المواد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10v16H5.5A1.5 1.5 0 0 1 4 18.5z"/>
+          <path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14v16h4.5A1.5 1.5 0 0 0 20 18.5z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>كلية الحاسبات</strong>
+        <span dir="ltr">Faculty of Computers</span>
+      </span>
+    </a>
+    <a class="help-link" href="index.html" style="margin-inline-start:auto">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 5l-7 7 7 7"/>
+      </svg>
+      <span>رجوع للموقع</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="prose">
+    <h1>إزاي تضيف ملف جديد</h1>
+    <p class="lead">الموقع بيقرأ الملفات من فولدر <code>files</code> جوه الريبو. مش هتكتب كود ولا تلمس أي حاجة تقنية: بتحط الملف في المكان الصح، وهو بيظهر لوحده.</p>
+
+    <h2>الترتيب اللي الموقع بيفهمه</h2>
+    <pre>files/
+  data-science/
+    lectures/
+      Lec04-Clustering.pdf
+    sections/
+    exams/</pre>
+    <ul>
+      <li><code>data-science</code> ← اسم المادة</li>
+      <li><code>lectures</code> ← محاضرات</li>
+      <li><code>sections</code> ← سكاشن</li>
+      <li><code>exams</code> ← امتحانات</li>
+    </ul>
+    <p>أي ملف جوه <code>files/اسم-المادة/lectures</code> بيظهر تحت «محاضرات» في صفحة المادة. ونفس الحكاية مع <code>sections</code> و<code>exams</code>.</p>
+
+    <h2>خطوات إضافة محاضرة (من المتصفح، من غير أي برنامج)</h2>
+    <ol class="steps">
+      <li>افتح <code>github.com</code> وادخل على الريبو بتاع الموقع.</li>
+      <li>ادخل على فولدر <code>files</code>، وبعده فولدر المادة، وبعده <code>lectures</code>.</li>
+      <li>من فوق على اليمين اضغط <b>Add file</b> ← <b>Upload files</b>.</li>
+      <li>اسحب الـ PDF من جهازك، وبعدين اضغط <b>Commit changes</b>.</li>
+      <li>استنى دقيقة تقريباً (GitHub بياخد وقت بسيط)، وبعدها اعمل Refresh للموقع. الملف هيبقى موجود.</li>
+    </ol>
+    <div class="tip"><p><b>ملحوظة:</b> لو رفعت ملف بنفس الاسم، النسخة الجديدة بتحل محل القديمة. مفيش نسخ مكررة.</p></div>
+
+    <h2>إضافة مادة جديدة</h2>
+    <ol class="steps">
+      <li>ادخل فولدر <code>files</code> واضغط <b>Add file</b> ← <b>Create new file</b>.</li>
+      <li>في خانة الاسم اكتب المسار كامل، مثلاً: <code>networks/lectures/.keep</code> وبعدها <b>Commit new file</b>. كده اتعمل فولدرين: المادة و<code>lectures</code>.</li>
+      <li>بعد كده ارفع الـ PDF جواه بالخطوات اللي فوق. (ملف <code>.keep</code> مش بيظهر في الموقع، سايبه عشان الفولدر يفضل موجود.)</li>
+      <li>لو عايز اسم المادة يظهر بالعربي، افتح <code>data/config.js</code> من الريبو، اضغط علامة القلم، وضيف سطر جوه <code>courseNames</code>:
+        <pre>"networks": { ar: "شبكات الحاسب", en: "Computer Networks", code: "CS" },</pre>
+        وبعدين <b>Commit changes</b>.</li>
+    </ol>
+
+    <h2>قواعد تخلّي كل حاجة مظبوطة</h2>
+    <ul>
+      <li>المسار لازم يكون 3 حاجات: <code>files</code> / <b>مادة</b> / <b>نوع</b> / <b>الملف</b>. لو الملف على طول جوه <code>files</code> مش هيظهر.</li>
+      <li>اسم فولدر المادة هو اللي بيظهر كاسم المادة، إلا لو كتبته بالعربي في <code>config.js</code>.</li>
+      <li>أنواع معروفة: <code>lectures</code>، <code>sections</code>، <code>exams</code>. أي فولدر تاني هيظهر باسمه (مثلاً <code>books</code>).</li>
+      <li>أسماء الملفات تفضل إنجليزي زي ما هي، والموقع بيعرضها زي ما هي بالظبط.</li>
+      <li>أي نوع ملف بيتقبل: PDF، PowerPoint، Word، صور، فيديو، ZIP.</li>
+    </ul>
+
+    <h2>لو الملف مش ظاهر في الموقع</h2>
+    <ul>
+      <li>استنى دقيقتين وبعدين اعمل Refresh بـ <code>Ctrl + F5</code>. الموقع بيسأل GitHub عن الملفات الجديدة كل دقيقتين.</li>
+      <li>اتأكد إن المسار فيه 3 مستويات، وإن اسم فولدر النوع مكتوب صح (<code>lectures</code> مش <code>lecture</code> — الاتنين شغالين، بس الأفضل <code>lectures</code>).</li>
+      <li>اتأكد إن الـ Commit اتعمل فعلاً (هتلاقيه في صفحة الريبو تحت <b>Commits</b>).</li>
+    </ul>
+
+    <h2>اقتراحات نضيفها بعد كده</h2>
+    <p>الحاجات دي مش موجودة دلوقتي، وكل واحدة بنضيفها في وقتها لو احتجتها:</p>
+    <ul>
+      <li>قسم «آخر الملفات المضافة» في أول الصفحة، عشان الطلبة يشوفوا الجديد على طول.</li>
+      <li>بوت تليجرام صغير يبعت إشعار للطلبة أول ما ينزل ملف جديد.</li>
+      <li>عدّاد تحميل لكل ملف، تعرف منه أنهي ملفات الطلبة محتاجاها أكتر.</li>
+      <li>صفحة إعلانات وجدول امتحانات.</li>
+      <li>لينك قصير باسم الكلية بدل لينك GitHub.</li>
+      <li>زر طباعة لصفحة المادة، تطلع ورقة فيها كل ملفات المادة.</li>
+    </ul>
+
+    <h2>إعدادات سريعة</h2>
+    <p>كل حاجة بتتظبط من ملف واحد: <code>data/config.js</code></p>
+    <ul>
+      <li><code>facultyAr</code> و <code>facultyEn</code>: اسم الكلية اللي فوق.</li>
+      <li><code>repo</code>: اسم الريبو، بالشكل <code>"اسم-حسابك/اسم-الريبو"</code>.</li>
+      <li><code>courseNames</code>: أسماء المواد بالعربي.</li>
+    </ul>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>ملفات المواد — كلية الحاسبات</p>
+    <p class="foot-small">الصفحة دي للمشرف على الموقع</p>
+  </div>
+</footer>
+
+</body>
+</html>
